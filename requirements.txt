@@ -5,3 +5,7 @@ seaborn
 jupyter
 SQL
 Mysql Workbench 8.0+
+scikit-learn
+xgboost
+tensorflow
+joblib.

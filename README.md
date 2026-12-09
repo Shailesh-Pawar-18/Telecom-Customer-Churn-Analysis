@@ -119,13 +119,16 @@ Telecom-Customer-Churn-Analysis/
 │   └── Telecom_Churn_SQL_Project.pptx
 │
 ├── Part_3_Feature_Engineering/
-│   └── Part_3_Feature_engineering.ipynb
+│   ├── Part_3_Feature_engineering.ipynb
+│   └── Telecom_Churn_Part3_Feature_Engineering.pptx
 │
 ├── Part_4_Machine_Learning/
-│   └── Part_4_Machine_Learning.ipynb
+│   ├── Part_4_Machine_Learning.ipynb
+│   └── Telecom_Churn_Part4_Machine_Learning.pptx
 │
 ├── Part_5_Deep_Learning/
-│   └── Part_5_Deep_Learning.ipynb
+│   ├── Part_5_Deep_Learning.ipynb
+│   └── Telecom_Churn_Part5_Deep_Learning.pptx
 │
 └── Model/
     ├── churn_pipeline.pkl

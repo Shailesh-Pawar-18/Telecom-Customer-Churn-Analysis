@@ -4,6 +4,8 @@ One dataset, seven stages: **EDA → SQL → Feature Engineering → Machine Lea
 
 I am taking a single messy telecom dataset through the full data lifecycle, so each skill builds on the last. Every part has its own folder, notebook or SQL files, slides and results.
 
+> 🚀 **Live app:** _add your Streamlit Cloud link here_ · Try the final model in your browser (Part 6).
+
 ## 🛣️ Project Roadmap
 
 | Part | Stage | Tools | Status |
@@ -13,8 +15,8 @@ I am taking a single messy telecom dataset through the full data lifecycle, so e
 | 3 | [Feature Engineering](Part_3_Feature_Engineering/) | Python, Pandas | ✅ Complete |
 | 4 | [Machine Learning](Part_4_Machine_Learning/) | scikit-learn, XGBoost | ✅ Complete |
 | 5 | [Deep Learning](Part_5_Deep_Learning/) | TensorFlow / Keras | ✅ Complete |
-| 6 | Deployment and Final Report | Streamlit | 🔜 Next |
-| 7 | Interactive Dashboard | Power BI | 🔜 Coming soon |
+| 6 | [Deployment and Final Report](Part_6_Deployment/) | Streamlit | ✅ Complete |
+| 7 | Interactive Dashboard | Power BI | 🔜 Next |
 
 ## 🎯 The Business Problem
 A telecom company loses about **1 in 4 customers**. Each lost customer takes a monthly bill with them, and the retention team does not know where the churn comes from or who to save first. This project answers three questions:
@@ -35,6 +37,7 @@ A telecom company loses about **1 in 4 customers**. Each lost customer takes a m
 | Monthly revenue in the high-risk segment | $27,974 ($17,138 still active and savable) |
 | **Final model** | Logistic Regression (balanced, tuned), ROC-AUC **0.69** |
 | Churners caught by the final model | **188 of 248** test churners (recall 76%), with 419 false alarms |
+| **Deployed as** | Streamlit app with single-customer and batch (CSV) scoring |
 
 \* The Part 1 slides show 22.6% because 22.66% was truncated. Rounded to one decimal, it is 22.7%.
 
@@ -81,7 +84,7 @@ A telecom company loses about **1 in 4 customers**. Each lost customer takes a m
 - **Threshold tuning:** a threshold of 0.45, chosen on the train data, catches **188 of 248** churners (recall 76%) with 419 false alarms. This trade-off only makes sense if a retention call is cheap compared with the revenue lost from a customer who leaves.
 - **What drives churn (model coefficients):** Two-Year and One-Year contracts and longer tenure push customers toward staying. Fiber Optic, Electronic Check and higher monthly charges push toward churn. Gender and SeniorCitizen do not matter.
 
-📁 Notebook is in [`Part_4_Machine_Learning/`](Part_4_Machine_Learning/). The saved model is in [`Model/`](Model/).
+📁 Notebook is in [`Part_4_Machine_Learning/`](Part_4_Machine_Learning/). The saved model is in [`MODEL/`](MODEL/).
 
 ## 📌 Part 5: Deep Learning
 **Goal:** check whether a neural network can beat the simple model.
@@ -91,6 +94,29 @@ A telecom company loses about **1 in 4 customers**. Each lost customer takes a m
 - **Conclusion:** deep learning adds nothing on this small dataset, so the **final model stays Logistic Regression**. It is simpler and easy to explain through its coefficients.
 
 📁 Notebook is in [`Part_5_Deep_Learning/`](Part_5_Deep_Learning/).
+
+## 📌 Part 6: Deployment (Streamlit)
+**Goal:** put the final model in a live app, so anyone can score a customer without opening a notebook.
+
+- **Model choice:** Logistic Regression (balanced, tuned), the same model and 0.45 decision threshold from Part 4. It is explainable, the app is faster, and it is easier to maintain than the neural network.
+- **Fair comparison (same data, same 80/20 split, 1,093 held-out customers, default 0.5 threshold):**
+
+  | Model | Type | ROC-AUC | Recall | F1 |
+  |---|---|---|---|---|
+  | **Logistic Regression (balanced)** | ML | **0.690** | 65.7% | 0.443 |
+  | Neural Network (Keras) | Deep Learning | 0.683 | 68.1% | 0.440 |
+  | Random Forest (balanced) | ML | 0.682 | 67.7% | 0.457 |
+  | SVM (balanced) | ML | 0.676 | 67.3% | 0.448 |
+
+  Every model lands within 0.02 ROC-AUC of the others, so the limit is the signal in the data, not the algorithm.
+- **Why not the neural network:** on 5,463 rows it adds nothing. At the tuned threshold it catches 192 churners against 188, but with 425 false alarms against 419.
+- **The app has three tabs:**
+  - **Single customer:** enter one customer's details (gender, senior citizen, tenure, contract, payment method, charges) and get a churn prediction.
+  - **Batch scoring (CSV):** upload a file of customers and score them all at once.
+  - **About the model:** which model is running, and its threshold.
+- **Live app:** _add your Streamlit Cloud link here_
+
+📁 App code, requirements and the Part 6 slides are in [`Part_6_Deployment/`](Part_6_Deployment/).
 
 ## 📂 Repository Structure
 ```
@@ -130,7 +156,13 @@ Telecom-Customer-Churn-Analysis/
 │   ├── Part_5_Deep_Learning.ipynb
 │   └── Telecom_Churn_Part5_Deep_Learning.pptx
 │
-└── Model/
+├── Part_6_Deployment/
+│   ├── README.md
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Telecom_Churn_Part6_Deployment_Video.pptx
+│
+└── MODEL/
     ├── churn_pipeline.pkl
     ├── threshold.pkl
     ├── feature_columns.pkl
@@ -139,7 +171,7 @@ Telecom-Customer-Churn-Analysis/
     ├── nn_threshold.pkl
     └── nn_feature_columns.pkl
 ```
-Parts 6 and 7 will be added as new folders.
+Part 7 will be added as a new folder.
 
 ## ▶️ How to Run
 
@@ -149,12 +181,18 @@ cd Telecom-Customer-Churn-Analysis
 pip install -r requirements.txt
 ```
 
-**Parts 1, 3, 4 and 5 (Python):** open each notebook from its own folder and run it from top to bottom. The notebooks read files with relative paths such as `../Data/`, so they must stay inside their part folders. Run them in order: Part 3 creates `telco_features.csv`, Part 4 creates the model in `Model/`, and Part 5 loads that model to compare with it.
+**Parts 1, 3, 4 and 5 (Python):** open each notebook from its own folder and run it from top to bottom. The notebooks read files with relative paths such as `../Data/`, so they must stay inside their part folders. Run them in order: Part 3 creates `telco_features.csv`, Part 4 creates the model in `MODEL/`, and Part 5 loads that model to compare with it.
 
 **Part 2 (MySQL 8.0+):** open MySQL Workbench, load `Data/telco_churn_cleaned.csv` into the staging table, then run the three files in `Part_2_SQL/` in order. Full steps are in [`Part_2_SQL/README.md`](Part_2_SQL/README.md).
 
+**Part 6 (Streamlit app):** run it from the repo root, so the app can find the saved model in `MODEL/`.
+
+```bash
+streamlit run Part_6_Deployment/app.py
+```
+
 ## 🛠️ Tech Stack
-Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · XGBoost · TensorFlow / Keras · Jupyter Notebook · MySQL · MySQL Workbench
+Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · XGBoost · TensorFlow / Keras · Streamlit · Jupyter Notebook · MySQL · MySQL Workbench
 
 ## ⚠️ Notes and Limitations
 - Revenue lost means the monthly bill of customers who churned. It is an estimate, not accounting revenue.
@@ -163,11 +201,10 @@ Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-learn · XGBoost ·
 - In Part 1, missing values were filled and outliers were capped on the full data before the train-test split, which can leak a small amount of information into the test set.
 - The models were compared on one test set, and the differences between them are very small.
 - The chosen threshold rests on an assumed cost of a retention call, not on real cost data.
+- The live app is a demo built on this one dataset. It is not connected to real customer data.
 
 ---
 
 ## 👤 Author
 **Shailesh Pawar**
 🔗 [LinkedIn](https://linkedin.com/in/shaileshpawar-cse) · 💻 [GitHub](https://github.com/Shailesh-Pawar-18)
-
-⭐ If you find this useful, star the repo and follow along for Part 6: the Power BI dashboard!

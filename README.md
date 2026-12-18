@@ -1,6 +1,6 @@
 # 📉 Telecom Customer Churn: End-to-End Data Science Pipeline
 
-One dataset, seven stages: **EDA → SQL → Feature Engineering → Machine Learning → Deep Learning → Dashboard → Deployment & Report**.
+One dataset, seven stages: **EDA → SQL → Feature Engineering → Machine Learning → Deep Learning → Deployment & Report → Dashboard**.
 
 I am taking a single messy telecom dataset through the full data lifecycle, so each skill builds on the last. Every part has its own folder, notebook or SQL files, slides and results.
 
